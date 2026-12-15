@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-17T23:37:15.052Z",
+  "updatedAt": "2026-12-15T06:28:36.580Z",
   "events": [
     {
       "id": "762313636ofddn1tqsddq8ufd9",
@@ -1901,6 +1901,22 @@
       "region": "Castilla-La Mancha",
       "province": "Ciudad Real",
       "geo": "approx"
+    },
+    {
+      "id": "45849377-B34B-4FF8-A043-00708E7E5FEF",
+      "title": "ATG - La Mota (Jaén)",
+      "organizer": "ATG",
+      "name": "La Mota",
+      "place": "Jaén",
+      "start": "2027-03-06",
+      "end": "2027-03-06",
+      "url": null,
+      "location": null,
+      "lat": 37.7729,
+      "lng": -3.7883,
+      "region": "Andalucía",
+      "province": "Jaén",
+      "geo": "exact"
     },
     {
       "id": "A6BF6B4F-7554-4CDB-B044-50B5271F584F",
