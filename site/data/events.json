@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T06:28:36.580Z",
+  "updatedAt": "2026-12-17T05:33:00.415Z",
   "events": [
     {
       "id": "762313636ofddn1tqsddq8ufd9",
@@ -1887,6 +1887,22 @@
       "geo": "exact"
     },
     {
+      "id": "362F432A-7FD3-49AE-AC07-3F47D8CF2A02",
+      "title": "Fosil Trips - Minas Raid (Minas de Riotinto, Huelva)",
+      "organizer": "Fósil Trips",
+      "name": "Minas Raid",
+      "place": "Minas de Riotinto, Huelva",
+      "start": "2027-02-27",
+      "end": "2027-02-27",
+      "url": "https://www.fosiltrips.com/",
+      "location": null,
+      "lat": 37.6935,
+      "lng": -6.5958,
+      "region": "Andalucía",
+      "province": "Huelva",
+      "geo": "exact"
+    },
+    {
       "id": "AED9A248-8506-42A5-9140-F63FF49B313C",
       "title": "Panaroad - Mentesabook",
       "organizer": "Panaroad",
@@ -1965,6 +1981,17 @@
       "region": "Castilla-La Mancha",
       "province": "Cuenca",
       "geo": "exact"
+    },
+    {
+      "id": "6C9CD739-0916-460C-B1FD-16E31B5F953D",
+      "title": "Altozano 500 - Fosil Trips",
+      "organizer": "Altozano 500",
+      "name": "Fosil Trips",
+      "place": null,
+      "start": "2027-04-02",
+      "end": "2027-04-04",
+      "url": "https://www.fosiltrips.com",
+      "location": null
     },
     {
       "id": "5FFEE05C-869F-4147-8CDD-5D0C812886DF",
