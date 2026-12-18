@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T05:33:00.415Z",
+  "updatedAt": "2026-12-18T10:54:34.226Z",
   "events": [
     {
       "id": "762313636ofddn1tqsddq8ufd9",
@@ -2008,6 +2008,17 @@
       "region": "Castilla-La Mancha",
       "province": "Albacete",
       "geo": "name"
+    },
+    {
+      "id": "C42C59E8-ACFF-43E2-8B15-9CBE8CA86E5D",
+      "title": "Rodibook",
+      "organizer": null,
+      "name": "Rodibook",
+      "place": null,
+      "start": "2027-09-17",
+      "end": "2027-09-18",
+      "url": "https://www.rodibook.com",
+      "location": null
     }
   ]
 }
