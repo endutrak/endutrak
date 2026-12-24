@@ -116,13 +116,29 @@ const res = await fetch(ICS_URL);
 if (!res.ok) throw new Error(`No se pudo descargar el feed: HTTP ${res.status}`);
 const parsed = parseICS(await res.text());
 
+// Entradas del feed que sé que están mal (se cambió la fecha o no se celebró).
+const WRONG = new Set(['2026-05-08|monegrosbook']);
+
+// Un evento «por confirmar» sobra en cuanto hay uno con fecha firme del mismo organizador y nombre cerca,
+// y también cuando pasa su fecha estimada (sigue en Notion para revisarlo: scripts/pendientes.mjs).
+const TODAY = new Date().toISOString().slice(0, 10);
+const bare = (e) => normKey(`${e.organizer || ''}|${e.name}|${e.place || ''}`).replace(/\b20\d\d\b/g, '').trim();
+const near = (a, b) => Math.abs(Date.parse(a.start) - Date.parse(b.start)) <= 75 * 864e5;
+const sameEvent = (a, b) => {
+  const [ao, an, ap] = bare(a).split('|');
+  const [bo, bn, bp] = bare(b).split('|');
+  return ao === bo && an.trim() === bn.trim() && (!ap || !bp || ap === bp);
+};
+
 const seen = new Set();
 // Eventos propios y propuestas aprobadas: los que están «Publicado» en Notion.
 // Si Notion falla, el script se detiene y no se toca events.json.
 const mine = await publishedEvents();
 console.log(`notion: ${mine.length} eventos publicados`);
-const events = [...parsed, ...mine]
+const all = [...parsed.filter((e) => !WRONG.has(`${e.start}|${normKey(e.title)}`)), ...mine];
+const events = all
   .filter((e) => e.end >= SINCE)
+  .filter((e) => !e.tbc || (e.end >= TODAY && !all.some((x) => !x.tbc && near(x, e) && sameEvent(x, e))))
   .filter((e) => {
     const k = `${e.start}|${e.title.toLowerCase()}`;
     if (seen.has(k)) return false;

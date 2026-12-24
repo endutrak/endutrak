@@ -73,6 +73,9 @@ const recentPast = events.filter((e) => e.past && e.end >= `${YEAR - 1}-${TODAY.
 
 function description(e) {
   const where = placeText(e);
+  if (e.tbc) {
+    return `${name(e)} es un evento off-road${e.organizer ? ` organizado por ${e.organizer}` : ''}${where ? ` en ${where}` : ''}. La fecha de ${e.start.slice(0, 4)} está sin confirmar: se espera hacia ${MONTHS[parse(e.start).getUTCMonth()]}. Consulta la web del organizador antes de reservar nada.`;
+  }
   const parts = [`${name(e)} es un evento off-road${e.organizer ? ` organizado por ${e.organizer}` : ''} que ${e.past ? 'se celebró' : 'se celebra'} ${dateText(e)}${where ? ` en ${where}` : ''}${e.region && !where.includes(e.region) ? `, ${e.region}` : ''}.`];
   parts.push(e.past
     ? 'Esta edición ya se ha celebrado; en la web del organizador suelen anunciar la siguiente.'
@@ -180,7 +183,7 @@ const row = (e) => {
   const s = parse(e.start);
   return `<li><a class="evp-row${e.past ? ' past' : ''}" href="${e.path}">
         <span class="d"><small>${DOW[s.getUTCDay()].slice(0, 3)}</small><b>${s.getUTCDate()}</b><small>${MON3[s.getUTCMonth()]}${s.getUTCFullYear() !== YEAR ? ` ${String(s.getUTCFullYear()).slice(2)}` : ''}</small></span>
-        <span><span class="t">${esc(name(e))}</span><span class="s">${esc([e.organizer, placeText(e)].filter(Boolean).join(' · '))}${e.start !== e.end ? ` · ${shortDate(e)}` : ''}</span></span>
+        <span><span class="t">${esc(name(e))}</span><span class="s">${e.tbc ? 'Fecha por confirmar · ' : ''}${esc([e.organizer, placeText(e)].filter(Boolean).join(' · '))}${e.start !== e.end ? ` · ${shortDate(e)}` : ''}</span></span>
       </a></li>`;
 };
 
@@ -222,7 +225,7 @@ ${byMonth(upcoming)}
     title, desc, path: '/eventos/', body, kicker: 'Calendario off-road · España',
     jsonld: [c.json, {
       '@context': 'https://schema.org', '@type': 'ItemList', name: `Próximos eventos off-road en España`,
-      itemListElement: upcoming.slice(0, 50).map((e, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE}${e.path}`, name: name(e) })),
+      itemListElement: upcoming.filter((e) => !e.tbc).slice(0, 50).map((e, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE}${e.path}`, name: name(e) })),
     }],
   })]);
 }
@@ -249,7 +252,7 @@ for (const [r, list] of Object.entries(regions)) {
     title, desc, path, body, kicker: `Calendario off-road · ${esc(r)}`,
     jsonld: [c.json, ...(up.length ? [{
       '@context': 'https://schema.org', '@type': 'ItemList', name: `Eventos off-road en ${r}`,
-      itemListElement: up.map((e, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE}${e.path}`, name: name(e) })),
+      itemListElement: up.filter((e) => !e.tbc).map((e, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE}${e.path}`, name: name(e) })),
     }] : [])],
   })]);
   sitemap.push([path, 'weekly', '0.8']);
@@ -271,7 +274,7 @@ for (const e of events) {
   const body = `    ${c.html}
     <h1>${esc(name(e))}</h1>
     <dl class="evp-facts">
-      <div><dt>Fecha</dt><dd>${esc(cap(dateText(e).replace(/^el /, '')))}${e.past ? ' <em>· ya celebrado</em>' : ''}</dd></div>
+      <div><dt>Fecha</dt><dd>${e.tbc ? 'Sin confirmar. Orientativa: ' : ''}${esc(cap(dateText(e).replace(/^el /, '')))}${e.past ? ' <em>· ya celebrado</em>' : ''}</dd></div>
       ${where ? `<div><dt>Lugar</dt><dd>${esc(where)}${e.geo === 'approx' ? ' <em>· zona aproximada</em>' : ''}</dd></div>` : ''}
       ${e.region ? `<div><dt>Zona</dt><dd><a href="${regionPath(e.region)}">${esc(e.region)}</a></dd></div>` : ''}
       ${e.organizer ? `<div><dt>Organiza</dt><dd>${esc(e.organizer)}</dd></div>` : ''}
@@ -280,12 +283,12 @@ for (const e of events) {
     <div class="evp-actions">
       ${httpUrl(e.url) ? `<a class="btn btn-ink" href="${esc(e.url)}" target="_blank" rel="noopener nofollow">Información e inscripción ↗</a>` : ''}
       <a class="btn btn-ghost" href="/#evento=${encodeURIComponent(e.id)}">Ver en el calendario</a>
-      ${e.past ? '' : `<a class="btn btn-ghost" href="${esc(gcal)}" target="_blank" rel="noopener nofollow">Añadir a Google Calendar</a>`}
+      ${e.past || e.tbc ? '' : `<a class="btn btn-ghost" href="${esc(gcal)}" target="_blank" rel="noopener nofollow">Añadir a Google Calendar</a>`}
     </div>
     ${fallback.length ? `<h2 class="evp-sub">${more.length ? `Más eventos en ${esc(e.region)}` : 'Próximos eventos'}</h2>
     <ul class="evp-list">${fallback.map(row).join('')}</ul>` : ''}
     <p class="evp-back"><a href="/eventos/">← Todos los eventos off-road</a></p>`;
-  pages.push([e.path, page({ title, desc, path: e.path, body, kicker: esc(e.organizer || 'Evento off-road'), jsonld: [eventLd(e), c.json] })]);
+  pages.push([e.path, page({ title, desc, path: e.path, body, kicker: esc(e.organizer || 'Evento off-road'), jsonld: e.tbc ? [c.json] : [eventLd(e), c.json] })]);
   sitemap.push([e.path, e.past ? 'yearly' : 'weekly', e.past ? '0.3' : '0.7']);
 }
 
@@ -324,7 +327,7 @@ const graph = {
     },
     {
       '@type': 'ItemList', name: 'Próximos eventos off-road en España',
-      itemListElement: upcoming.slice(0, 20).map((e, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE}${e.path}`, name: name(e) })),
+      itemListElement: upcoming.filter((e) => !e.tbc).slice(0, 20).map((e, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE}${e.path}`, name: name(e) })),
     },
     ...videos.filter((v) => !v.hidden && v.type !== 'short').slice(0, 12).map((v) => ({
       '@type': 'VideoObject', name: v.title, description: `${v.title} — vídeo de endutrak, rutas de enduro y trail en moto.`,

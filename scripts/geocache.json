@@ -1,5 +1,23 @@
 {
+  "a estrada, pontevedra": {
+    "lat": 42.681,
+    "lng": -8.4358,
+    "region": "Galicia",
+    "province": "Pontevedra"
+  },
+  "aguilar de campoo, palencia": {
+    "lat": 42.7956,
+    "lng": -4.3037,
+    "region": "Castilla y León",
+    "province": "Palencia"
+  },
   "alacaniz": null,
+  "alcaniz, teruel": {
+    "lat": 41.0507,
+    "lng": -0.13,
+    "region": "Aragón",
+    "province": "Teruel"
+  },
   "almeria": {
     "lat": 36.8686,
     "lng": -2.312,
@@ -54,11 +72,41 @@
     "region": "Andalucía",
     "province": "Málaga"
   },
+  "arnedillo, la rioja": {
+    "lat": 42.2158,
+    "lng": -2.2437,
+    "region": "La Rioja",
+    "province": "La Rioja"
+  },
+  "avila": {
+    "lat": 40.6572,
+    "lng": -4.6627,
+    "region": "Castilla y León",
+    "province": "Ávila"
+  },
+  "badajoz": {
+    "lat": 38.8782,
+    "lng": -6.9701,
+    "region": "Extremadura",
+    "province": "Badajoz"
+  },
+  "bassella, lleida": {
+    "lat": 42.0062,
+    "lng": 1.296,
+    "region": "Cataluña",
+    "province": "Lérida"
+  },
   "bielsa": {
     "lat": 42.6336,
     "lng": 0.2189,
     "region": "Aragón",
     "province": "Huesca"
+  },
+  "bilbao": {
+    "lat": 43.263,
+    "lng": -2.935,
+    "region": "País Vasco",
+    "province": "Vizcaya"
   },
   "brihuega": {
     "lat": 40.7592,
@@ -102,9 +150,21 @@
     "region": "Castilla-La Mancha",
     "province": "Albacete"
   },
+  "casserres, barcelona": {
+    "lat": 42.0138,
+    "lng": 1.843,
+    "region": "Cataluña",
+    "province": "Barcelona"
+  },
   "cellers, lleida": {
     "lat": 42.0675,
     "lng": 0.8817,
+    "region": "Cataluña",
+    "province": "Lérida"
+  },
+  "claravalls, lleida": {
+    "lat": 41.7023,
+    "lng": 1.1268,
     "region": "Cataluña",
     "province": "Lérida"
   },
@@ -131,6 +191,18 @@
     "lng": -3.6144,
     "region": "Castilla-La Mancha",
     "province": "Ciudad Real"
+  },
+  "el molar, madrid": {
+    "lat": 40.7345,
+    "lng": -3.5832,
+    "region": "Comunidad de Madrid",
+    "province": "Comunidad de Madrid"
+  },
+  "estella-lizarra, navarra": {
+    "lat": 42.6626,
+    "lng": -2.022,
+    "region": "Navarra",
+    "province": "Tierra Estella"
   },
   "estepa, sevilla": {
     "lat": 37.292,
@@ -168,6 +240,24 @@
     "region": "Castilla-La Mancha",
     "province": "Cuenca"
   },
+  "hontoba, guadalajara": {
+    "lat": 40.4485,
+    "lng": -3.039,
+    "region": "Castilla-La Mancha",
+    "province": "Guadalajara"
+  },
+  "huercal-overa, almeria": {
+    "lat": 37.3896,
+    "lng": -1.9451,
+    "region": "Andalucía",
+    "province": "Almería"
+  },
+  "infiesto, asturias": {
+    "lat": 43.3479,
+    "lng": -5.3639,
+    "region": "Asturias",
+    "province": "Asturias"
+  },
   "jaen": {
     "lat": 37.7729,
     "lng": -3.7883,
@@ -204,11 +294,23 @@
     "region": "Andalucía",
     "province": "Huelva"
   },
+  "morata de tajuna, madrid": {
+    "lat": 40.2294,
+    "lng": -3.4367,
+    "region": "Comunidad de Madrid",
+    "province": "Comunidad de Madrid"
+  },
   "navaluenga, avila": {
     "lat": 40.4101,
     "lng": -4.708,
     "region": "Castilla y León",
     "province": "Ávila"
+  },
+  "oliana, lleida": {
+    "lat": 42.0952,
+    "lng": 1.3108,
+    "region": "Cataluña",
+    "province": "Lérida"
   },
   "osuna": {
     "lat": 37.2374,
@@ -216,11 +318,29 @@
     "region": "Andalucía",
     "province": "Sevilla"
   },
+  "panton, lugo": {
+    "lat": 42.5086,
+    "lng": -7.6424,
+    "region": "Galicia",
+    "province": "Lugo"
+  },
   "pastrana": {
     "lat": 40.4179,
     "lng": -2.9226,
     "region": "Castilla-La Mancha",
     "province": "Guadalajara"
+  },
+  "penarroya-pueblonuevo, cordoba": {
+    "lat": 38.3026,
+    "lng": -5.2715,
+    "region": "Andalucía",
+    "province": "Córdoba"
+  },
+  "pirineos": {
+    "lat": 42.6687,
+    "lng": 0.4203,
+    "region": "España",
+    "province": null
   },
   "pozuelo de calatrava": {
     "lat": 38.912,
@@ -355,6 +475,18 @@
     "region": "Aragón",
     "province": "Zaragoza"
   },
+  "sant mori, girona": {
+    "lat": 42.156,
+    "lng": 2.9896,
+    "region": "Cataluña",
+    "province": "Gerona"
+  },
+  "sierra de javalambre, teruel": {
+    "lat": 39.9505,
+    "lng": -0.8635,
+    "region": "Aragón",
+    "province": "Teruel"
+  },
   "siguenza": {
     "lat": 41.068,
     "lng": -2.6406,
@@ -372,6 +504,12 @@
     "lng": -5.6096,
     "region": "Extremadura",
     "province": "Cáceres"
+  },
+  "teruel": {
+    "lat": 40.6005,
+    "lng": -0.9229,
+    "region": "Aragón",
+    "province": "Teruel"
   },
   "toledo": {
     "lat": 39.8559,
@@ -397,6 +535,12 @@
     "region": "Comunidad Valenciana",
     "province": "Valencia"
   },
+  "valverde del camino, huelva": {
+    "lat": 37.574,
+    "lng": -6.7544,
+    "region": "Andalucía",
+    "province": "Huelva"
+  },
   "vielha": {
     "lat": 42.7018,
     "lng": 0.7955,
@@ -409,11 +553,23 @@
     "region": "Andalucía",
     "province": "Huelva"
   },
+  "villamayor de santiago, cuenca": {
+    "lat": 39.7287,
+    "lng": -2.927,
+    "region": "Castilla-La Mancha",
+    "province": "Cuenca"
+  },
   "villanueva de la fuente, ciudad real": {
     "lat": 38.6927,
     "lng": -2.6937,
     "region": "Castilla-La Mancha",
     "province": "Ciudad Real"
+  },
+  "villanueva del pardillo, madrid": {
+    "lat": 40.4949,
+    "lng": -3.96,
+    "region": "Comunidad de Madrid",
+    "province": "Comunidad de Madrid"
   },
   "villel, teruel": {
     "lat": 40.2348,

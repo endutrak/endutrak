@@ -62,6 +62,9 @@ Todo lo que gestiono a mano vive en la página «Bases de datos Endutrak» de No
 
 - **Eventos**: mis eventos y las propuestas del formulario. Solo salen en la web los que tienen Estado = **Publicado**
   (`scripts/notion.mjs` → `sync-events.mjs`, cada día o con «Sincronizar ahora»).
+  Con Estado = **Fecha por confirmar** salen marcados como tales, con una fecha orientativa. Cuando el organizador la
+  publique: corrige Fechas y pasa a Publicado. `node --env-file=.env scripts/pendientes.mjs` lista los pendientes.
+  Los de Origen = **Investigación** son de terceros y no se destacan como míos.
 - **Patrocinadores**: propuestas del formulario «Quiero ser patrocinador».
 - **Montajes**: peticiones de la sección «Edito tu motolog» (formulario «Quiero mi vídeo»): datos de contacto, zona,
   tipo de vídeo, material y qué ofrece a cambio (finde rodando juntos, otro intercambio o pago).

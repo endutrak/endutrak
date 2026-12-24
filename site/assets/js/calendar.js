@@ -39,6 +39,7 @@
     return `${s.getUTCDate()} ${M[s.getUTCMonth()]} – ${en.getUTCDate()} ${M[en.getUTCMonth()]}`;
   }
   function countdown(e) {
+    if (e.tbc) return { big: 'Por confirmar', small: 'fecha' };
     if (e.end < TODAY) return { big: 'Pasado', small: 'terminado' };
     if (e.start <= TODAY) return { big: 'Hoy', small: 'en marcha' };
     const d = diffDays(TODAY, e.start);
@@ -116,8 +117,8 @@
           for (let i = g.s; i <= g.t; i++) hidden[i]++;
           continue;
         }
-        const cls = ['ev', g.cl && 'cont-l', g.cr && 'cont-r', g.e.end < TODAY && 'is-past', g.e.custom && 'custom'].filter(Boolean).join(' ');
-        bars += `<button type="button" class="${cls}" data-id="${esc(g.e.id)}" style="grid-column:${g.s + 1}/${g.t + 2};grid-row:${lane + 1};animation-delay:${lane * 40 + g.s * 15}ms" title="${esc(g.e.title)} · ${rangeLabel(g.e)}">${esc(g.e.name || g.e.title)}</button>`;
+        const cls = ['ev', g.e.tbc && 'tbc', g.cl && 'cont-l', g.cr && 'cont-r', g.e.end < TODAY && 'is-past', g.e.custom && 'custom'].filter(Boolean).join(' ');
+        bars += `<button type="button" class="${cls}" data-id="${esc(g.e.id)}" style="grid-column:${g.s + 1}/${g.t + 2};grid-row:${lane + 1};animation-delay:${lane * 40 + g.s * 15}ms" title="${esc(g.e.title)} · ${rangeLabel(g.e)}${g.e.tbc ? ' (fecha sin confirmar)' : ''}">${esc(g.e.name || g.e.title)}</button>`;
       }
       hidden.forEach((n, i) => {
         if (n) bars += `<button type="button" class="more" data-day="${addDays(ws, i)}" style="grid-column:${i + 1};grid-row:${MAX_LANES + 1}">+${n} más</button>`;
@@ -163,7 +164,7 @@
           <span class="d"><small>${DOW[s.getUTCDay()]}</small><b>${s.getUTCDate()}</b><small>${MON3[s.getUTCMonth()]}${searching ? ' ' + String(s.getUTCFullYear()).slice(2) : ''}</small></span>
           <span><span class="t">${esc(e.name || e.title)}</span>
             <span class="s" style="display:block">${esc([e.organizer, e.place].filter(Boolean).join(' · ') || rangeLabel(e))}${multi}</span>
-            ${e.end >= TODAY ? `<span class="tag">${c.big === 'Hoy' || c.big === 'Mañana' ? c.big : 'en ' + c.big}</span>` : ''}
+            ${e.tbc ? '<span class="tag tbc">Fecha por confirmar</span>' : e.end >= TODAY ? `<span class="tag">${c.big === 'Hoy' || c.big === 'Mañana' ? c.big : 'en ' + c.big}</span>` : ''}
           </span></button></li>`;
       })
       .join('');
@@ -212,6 +213,7 @@
         <div class="org">${esc([e.organizer, e.place].filter(Boolean).join(' · ') || '')}</div>
       </div>
       <div class="sheet-body">
+        ${e.tbc ? '<p class="tbcnote"><b>Fecha sin confirmar.</b> Es orientativa: el organizador aún no la ha cerrado. Revísala en su web antes de reservar nada.</p>' : ''}
         <div class="facts">
           <div class="fact"><small>Fecha</small><b>${rangeLabel(e)}</b></div>
           <div class="fact"><small>Duración</small><b>${days} día${days > 1 ? 's' : ''}</b></div>
@@ -219,8 +221,8 @@
         </div>
         <div class="actions">
           ${e.url ? `<a class="btn btn-ink" href="${esc(e.url)}" target="_blank" rel="noopener">Web e inscripción ↗</a>` : ''}
-          <a class="btn btn-ghost" href="${gcal}" target="_blank" rel="noopener">+ Google Calendar</a>
-          <a class="btn btn-ghost" href="${icsFile(e)}" download="${esc((e.name || 'evento').replace(/[^\w-]+/g, '_'))}.ics">Descargar .ics</a>
+          ${e.tbc ? '' : `<a class="btn btn-ghost" href="${gcal}" target="_blank" rel="noopener">+ Google Calendar</a>
+          <a class="btn btn-ghost" href="${icsFile(e)}" download="${esc((e.name || 'evento').replace(/[^\w-]+/g, '_'))}.ics">Descargar .ics</a>`}
           ${e.place ? `<a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(e.place + ', España')}" target="_blank" rel="noopener">Mapa</a>` : ''}
           <button class="btn btn-ghost" type="button" data-share="${esc(e.id)}">Compartir</button>
         </div>
@@ -243,7 +245,7 @@
 
   // ---------- HERO: próximo evento ----------
   function renderNext() {
-    const next = state.events.find((e) => e.end >= TODAY);
+    const next = state.events.find((e) => e.end >= TODAY && !e.tbc);
     const el = $('#next-card');
     if (!next) return;
     const s = parse(next.start);

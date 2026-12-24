@@ -43,9 +43,11 @@ export function val(p) {
   }
 }
 
-// Eventos con Estado = Publicado, en el mismo formato que los del feed.
+// Eventos «Publicado» y «Fecha por confirmar» (fecha estimada, sale marcada con tbc), en el mismo formato que los del feed.
+export const TBC = 'Fecha por confirmar';
+
 export async function publishedEvents() {
-  const rows = await queryAll(DB.events, { property: 'Estado', select: { equals: 'Publicado' } });
+  const rows = await queryAll(DB.events, { or: ['Publicado', TBC].map((equals) => ({ property: 'Estado', select: { equals } })) });
   const out = [];
   for (const r of rows) {
     const p = r.properties;
@@ -65,7 +67,8 @@ export async function publishedEvents() {
       end,
       url: val(p.Web) || null,
       location: null,
-      custom: true,
+      ...(val(p.Origen) !== 'Investigación' ? { custom: true } : {}), // los que apunto de otros no se destacan
+      ...(val(p.Estado) === TBC ? { tbc: true } : {}),
     });
   }
   return out;
